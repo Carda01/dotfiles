@@ -1,5 +1,6 @@
 #!/bin/bash
-export PATH="$PATH:/run/current-system/sw/bin"
+export CONFIG_DIR="$HOME/.config/sketchybar"
+export PATH="$PATH:/opt/homebrew/bin:/run/current-system/sw/bin"
 
 source "$CONFIG_DIR/colors.sh"
 
@@ -11,6 +12,9 @@ sketchybar --bar position=top \
 		 height=32 \
 		 blur_radius=30 \
 		 color=$MOCHA_BASE \
+		 display=all \
+		 topmost=window \
+		 sticky=on \
 
 #### Defaults ####
 default=(
@@ -19,6 +23,7 @@ default=(
   icon.font="DepartureMono Nerd Font:Regular:14.0"
   label.font="DepartureMono Nerd Font:Regular:14.0"
   label.color=$MOCHA_TEXT
+  icon.color=$MOCHA_TEXT
   icon.padding_left=10
   icon.padding_right=4
   label.padding_left=4
@@ -39,5 +44,6 @@ source $ITEM_DIR/spaces.sh
 source $ITEM_DIR/calendar.sh
 source $ITEM_DIR/volume.sh
 source $ITEM_DIR/battery.sh
+source $ITEM_DIR/spotify.sh
 
 sketchybar --update

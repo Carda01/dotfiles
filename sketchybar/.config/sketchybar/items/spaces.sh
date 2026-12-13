@@ -18,25 +18,16 @@ space=(
 
 sketchybar --add event aerospace_workspace_change
 
-for sid in $(aerospace list-workspaces --all); do
+# Always create all 10, in order, even if empty at startup
+for sid in $(seq 1 10); do
   sketchybar --add item space.$sid left \
-             --subscribe space.$sid aerospace_workspace_change \
              --set space.$sid "${space[@]}" \
                    icon="$sid" \
-                   click_script="aerospace workspace $sid" \
-                   script="$CONFIG_DIR/plugins/aerospace.sh $sid"
-  apps=$(aerospace list-windows --format %{app-name} --workspace "$sid" | sort -u)
-  icon_strip=""
-  if [ "${apps}" != "" ]; then
-    while read -r app; do
-      icon_strip+=" $($CONFIG_DIR/plugins/icon_map_fn.sh "$app")"
-    done <<<"${apps}"
-    sketchybar --animate tahn 10 --set space.$sid drawing=on label="$icon_strip"
-  fi
+                   click_script="aerospace workspace $sid"
 done
 
-sketchybar --add item space_windows left \
-           --set space_windows \
-		 background.drawing=off\
-                 script="$PLUGIN_DIR/space_windows.sh" \
-           --subscribe space_windows aerospace_workspace_change space_windows_change
+# One hidden item redraws every workspace
+sketchybar --add item spaces_updater left \
+           --set spaces_updater drawing=off updates=on \
+                 script="$CONFIG_DIR/plugins/aerospace.sh" \
+           --subscribe spaces_updater aerospace_workspace_change space_windows_change front_app_switched

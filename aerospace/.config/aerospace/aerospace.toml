@@ -1,3 +1,4 @@
+config-version = 2
 # Place a copy of this config to ~/.aerospace.toml
 # After that, you can edit ~/.aerospace.toml to your liking
 
@@ -10,8 +11,8 @@ after-login-command = []
 # 'after-startup-command' is run after 'after-login-command'
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = [
-  'exec-and-forget borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=5.0',
-  'exec-and-forget sketchybar',
+  'exec-and-forget /opt/homebrew/bin/borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=5.0',
+  'exec-and-forget /opt/homebrew/bin/sketchybar',
 ]
 
 # Notify Sketchybar about workspace change
@@ -47,40 +48,9 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
 automatically-unhide-macos-hidden-apps = false
 
+# aerospace list-windows --all
 [[on-window-detected]]
-if.app-name-regex-substring = 'whatsapp'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'Python'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'finder'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'spotify'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'affluences'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'store'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'outlook'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'music'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'tapo'
+if.app-name-regex-substring = '(?i)^(whatsapp|python|finder|spotify|affluences|app store|microsoft outlook|music|tapo)$'
 run = 'layout floating'
 
 # Possible values: (qwerty|dvorak)
@@ -96,12 +66,12 @@ preset = 'qwerty'
 #                 Monitor pattern is the same as for 'workspace-to-monitor-force-assignment'.
 #                 See: https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
 [gaps]
-inner.horizontal = 0
-inner.vertical =   0
-outer.left =       0
-outer.bottom =     0
-outer.top =        0
-outer.right =      0
+inner.horizontal = 8
+inner.vertical = 8
+outer.left = 8
+outer.bottom = 8
+outer.right = 8
+outer.top = [{ monitor.built-in = 0 }, 36]
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -163,9 +133,9 @@ alt-4 = 'workspace 4'
 alt-5 = 'workspace 5'
 alt-6 = 'workspace 6'
 alt-7 = 'workspace 7'
-#alt-8 = 'workspace 8'
-#alt-9 = 'workspace 9'
-#alt-0 = 'workspace 10'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+alt-0 = 'workspace 10'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
 alt-shift-1 = 'move-node-to-workspace 1 --focus-follows-window'
@@ -175,9 +145,21 @@ alt-shift-4 = 'move-node-to-workspace 4 --focus-follows-window'
 alt-shift-5 = 'move-node-to-workspace 5 --focus-follows-window'
 alt-shift-6 = 'move-node-to-workspace 6 --focus-follows-window'
 alt-shift-7 = 'move-node-to-workspace 7 --focus-follows-window'
-#alt-shift-8 = 'move-node-to-workspace 8 --focus-follows-window'
-#alt-shift-9 = 'move-node-to-workspace 9 --focus-follows-window'
-#alt-shift-0 = 'move-node-to-workspace 10 --focus-follows-window'
+alt-shift-8 = 'move-node-to-workspace 8 --focus-follows-window'
+alt-shift-9 = 'move-node-to-workspace 9 --focus-follows-window'
+alt-shift-0 = 'move-node-to-workspace 10 --focus-follows-window'
+
+[workspace-to-monitor-force-assignment]
+1 = 'main'
+2 = 'main'
+3 = 'main'
+4 = 'main'
+5 = 'main'
+6 = ['secondary', 'main']
+7 = ['secondary', 'main']
+8 = ['secondary', 'main']
+9 = ['secondary', 'main']
+10 = ['secondary', 'main']
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
 alt-tab = 'workspace-back-and-forth'
